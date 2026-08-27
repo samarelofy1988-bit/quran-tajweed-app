@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعليم القرآن والتجويد</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- الصفحة الرئيسية -->
+    <div id="homePage" class="page active">
+        <div class="container">
+            <div class="welcome-section">
+                <h1>📖 معلمة القرآن والتجويد</h1>
+                <p>تعلم القرآن الكريم والتجويد بطريقة سهلة وممتعة</p>
+            </div>
+
+            <div class="language-section">
+                <h2>اختر اللغة:</h2>
+                <div class="language-buttons">
+                    <button class="lang-btn active" onclick="setLanguage('ar')">
+                        🇸🇦 العربية
+                    </button>
+                    <button class="lang-btn" onclick="setLanguage('en')">
+                        🇺🇸 English
+                    </button>
+                </div>
+            </div>
+
+            <button class="start-btn" onclick="goToLesson()">
+                ابدأ التعلم 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- صفحة الدرس -->
+    <div id="lessonPage" class="page">
+        <div class="container">
+            <div class="lesson-header">
+                <button class="back-btn" onclick="goHome()">← العودة</button>
+                <h1>الدرس الأول: سورة الفاتحة</h1>
+            </div>
+
+            <div class="lesson-content">
+                <div class="surah-info">
+                    <p class="surah-name">📖 سورة الفاتحة</p>
+                    <p class="surah-desc">أم القرآن - 7 آيات</p>
+                </div>
+
+                <!-- الآيات -->
+                <div class="verses-section">
+                    <div class="verse-card">
+                        <p class="verse-number">الآية 1</p>
+                        <p class="verse-text">
+                            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                        </p>
+                        <button class="play-btn" onclick="playAudio(1)">
+                            🔊 استمع
+                        </button>
+                        <button class="repeat-btn" onclick="repeatAudio(1)">
+                            🔁 كرر
+                        </button>
+                    </div>
+
+                    <div class="verse-card">
+                        <p class="verse-number">الآية 2</p>
+                        <p class="verse-text">
+                            الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+                        </p>
+                        <button class="play-btn" onclick="playAudio(2)">
+                            🔊 استمع
+                        </button>
+                        <button class="repeat-btn" onclick="repeatAudio(2)">
+                            🔁 كرر
+                        </button>
+                    </div>
+
+                    <div class="verse-card">
+                        <p class="verse-number">الآية 3</p>
+                        <p class="verse-text">
+                            الرَّحْمَٰنِ الرَّحِيمِ
+                        </p>
+                        <button class="play-btn" onclick="playAudio(3)">
+                            🔊 استمع
+                        </button>
+                        <button class="repeat-btn" onclick="repeatAudio(3)">
+                            🔁 كرر
+                        </button>
+                    </div>
+
+                    <div class="verse-card">
+                        <p class="verse-number">الآية 4</p>
+                        <p class="verse-text">
+                            مَالِكِ يَوْمِ الدِّينِ
+                        </p>
+                        <button class="play-btn" onclick="playAudio(4)">
+                            🔊 استمع
+                        </button>
+                        <button class="repeat-btn" onclick="repeatAudio(4)">
+                            🔁 كرر
+                        </button>
+                    </div>
+                </div>
+
+                <!-- قسم التجويد -->
+                <div class="tajweed-section">
+                    <h2>🎙️ نقاط التجويد المهمة:</h2>
+                    <div class="tajweed-card">
+                        <h3>الإخفاء الشفوي:</h3>
+                        <p>الميم الساكنة قبل الباء تُخفى عند النطق</p>
+                        <p class="example">مثال: <span class="highlight">بِسْمِ اللَّهِ</span></p>
+                    </div>
+                    <div class="tajweed-card">
+                        <h3>التفخيم والترقيق:</h3>
+                        <p>الراء في "الرَّحْمَٰنِ" تفخم</p>
+                        <p class="example">مثال: <span class="highlight">الرَّحْمَٰنِ</span></p>
+                    </div>
+                </div>
+
+                <!-- نشاط تفاعلي -->
+                <div class="activity-section">
+                    <h2>🎮 نشاط تفاعلي:</h2>
+                    <div class="activity-card">
+                        <p>اختر الإجابة الصحيحة: كم عدد آيات سورة الفاتحة؟</p>
+                        <div class="answer-options">
+                            <button class="answer-btn" onclick="checkAnswer('wrong')">5 آيات</button>
+                            <button class="answer-btn" onclick="checkAnswer('correct')">7 آيات ✓</button>
+                            <button class="answer-btn" onclick="checkAnswer('wrong')">10 آيات</button>
+                        </div>
+                        <div id="answerResult"></div>
+                    </div>
+                </div>
+
+                <!-- شريط التقدم -->
+                <div class="progress-section">
+                    <p>تقدمك: 25%</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 25%"></div>
+                    </div>
+                    <p class="points">النقاط: 🌟 25</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تنبيه الصوت -->
+    <audio id="audioPlayer"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
